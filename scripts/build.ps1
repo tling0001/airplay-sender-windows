@@ -10,4 +10,5 @@ Copy-Item (Join-Path $root "overrides/src/WinPlay.App/App.xaml.cs") (Join-Path $
 Copy-Item (Join-Path $root "overrides/src/WinPlay.App/MainWindow.xaml") (Join-Path $upstream "src/WinPlay.App/MainWindow.xaml") -Force
 Copy-Item (Join-Path $root "overrides/src/WinPlay.App/MainWindow.xaml.cs") (Join-Path $upstream "src/WinPlay.App/MainWindow.xaml.cs") -Force
 Copy-Item (Join-Path $root "overrides/src/WinPlay.App/ViewModels/MainViewModel.cs") (Join-Path $upstream "src/WinPlay.App/ViewModels/MainViewModel.cs") -Force
-dotnet build (Join-Path $upstream "WinPlay.slnx") -c Release -p:Platform=x64
+dotnet build (Join-Path $upstream "src/WinPlay.App/WinPlay.App.csproj") -c Release -p:Platform=x64 -p:RuntimeIdentifier=win-x64
+ dotnet test (Join-Path $upstream "tests/WinPlay.Core.Tests/WinPlay.Core.Tests.csproj") -c Release
