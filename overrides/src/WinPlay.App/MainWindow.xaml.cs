@@ -5,6 +5,7 @@ using Microsoft.UI.Windowing;
 using WinRT.Interop;
 using System.Runtime.InteropServices;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 using WinPlay.App.ViewModels;
 
 namespace WinPlay.App;
@@ -16,6 +17,8 @@ public sealed partial class MainWindow : Window
     {
         ViewModel = vm;
         InitializeComponent();
+        // Native Windows 11 Mica material, with the platform-provided fallback on older systems.
+        SystemBackdrop = new MicaBackdrop();
         ViewModel.RequestPin = ShowPinDialogAsync;
         var hwnd = WindowNative.GetWindowHandle(this);
         var dpi = GetDpiForWindow(hwnd) / 96.0;
