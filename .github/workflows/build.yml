@@ -1,0 +1,62 @@
+name: Build AirPlay Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.arch }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, ARM64]
+    steps:
+      - name: Checkout AirPlay Windows
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned WinPlay protocol implementation
+        shell: pwsh
+        run: |
+          git clone https://github.com/dineshdhotrad/WinPlay.git upstream
+          git -C upstream checkout 76c130aa7a61ae19f7d40f763ed2181136b83cc2
+
+      - name: Overlay AirPlay Windows WinUI shell
+        shell: pwsh
+        run: |
+          Copy-Item overrides/Directory.Build.props upstream/Directory.Build.props -Force
+          Copy-Item overrides/src/WinPlay.App/App.xaml.cs upstream/src/WinPlay.App/App.xaml.cs -Force
+          Copy-Item overrides/src/WinPlay.App/MainWindow.xaml upstream/src/WinPlay.App/MainWindow.xaml -Force
+          Copy-Item overrides/src/WinPlay.App/MainWindow.xaml.cs upstream/src/WinPlay.App/MainWindow.xaml.cs -Force
+          Copy-Item overrides/src/WinPlay.App/ViewModels/MainViewModel.cs upstream/src/WinPlay.App/ViewModels/MainViewModel.cs -Force
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        working-directory: upstream
+        run: dotnet restore WinPlay.slnx -p:Platform=${{ matrix.arch }}
+
+      - name: Build
+        working-directory: upstream
+        run: dotnet build WinPlay.slnx --configuration Release --no-restore -p:Platform=${{ matrix.arch }}
+
+      - name: Test protocol core
+        if: matrix.arch == 'x64'
+        working-directory: upstream
+        run: dotnet test tests/WinPlay.Core.Tests/WinPlay.Core.Tests.csproj --configuration Release -p:Platform=x64
+
+      - name: Upload app build
+        uses: actions/upload-artifact@v4
+        with:
+          name: airplay-windows-${{ matrix.arch }}
+          path: upstream/src/WinPlay.App/bin/Release/net8.0-windows10.0.22621.0/${{ matrix.arch }}/
+          if-no-files-found: error
