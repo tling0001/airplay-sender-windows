@@ -1,27 +1,33 @@
 # AirPlay Windows
 
-Native Windows desktop AirPlay sender built with WinUI 3. This repository contains the AirPlay Windows app shell and CI configuration. The protocol implementation is based on [WinPlay](https://github.com/dineshdhotrad/WinPlay), licensed GPL-3.0-or-later.
+A native Windows desktop AirPlay sender built with WinUI 3. The app shell and Windows-specific integration live in this repository; the AirPlay protocol implementation is based on the pinned [WinPlay](https://github.com/dineshdhotrad/WinPlay) source revision and remains under GPL-3.0-or-later.
+
+## Downloads
+
+Successful pushes to `main` and manual workflow runs publish a GitHub Release containing separate x64 and ARM64 ZIP packages. Download the package matching your Windows device architecture, extract it, and launch `WinPlay.App.exe`. The packages are currently framework-dependent; install the .NET 8 Desktop Runtime if Windows reports that it is missing.
+
+[GitHub Releases](https://github.com/tling0001/airplay-sender-windows/releases)
 
 ## Build
 
-Every push and pull request runs a Windows GitHub Actions build using .NET 8. The workflow checks out the pinned upstream WinPlay source revision, overlays the AirPlay Windows WinUI shell, builds x64 and ARM64, runs the protocol unit tests, and uploads build outputs.
+Every push and pull request runs Windows CI for x64 and ARM64. The workflow restores and builds the WinUI 3 app, runs the protocol-core unit tests on x64, and packages each architecture. Pull requests run validation but do not publish releases. Runs on the same branch are serialized to avoid competing release builds.
 
-To build locally on Windows with the .NET 8 SDK:
+To build locally on Windows with the .NET 8 SDK and Windows App SDK prerequisites:
 
 ```powershell
 git clone https://github.com/tling0001/airplay-sender-windows
 cd airplay-sender-windows
-.scripts\build.ps1
+.\scripts\build.ps1
 ```
 
-## Features
+## Included capabilities
 
-- AirPlay receiver discovery
-- AirPlay audio streaming and per-device volume
-- Apple TV screen mirroring
+- AirPlay receiver discovery on the local network
+- AirPlay audio streaming and per-device volume controls
+- Apple TV screen mirroring where supported by the receiver and host capture stack
 - PIN pairing and DPAPI-protected pairing credentials
 - Native WinUI 3 main window and system-tray access
 
-## Licensing
+## Licensing and attribution
 
-GPL-3.0-or-later. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). AirPlay Windows is independent and is not affiliated with Apple Inc.
+GPL-3.0-or-later. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). AirPlay Windows is an independent community project and is not affiliated with Apple Inc.
