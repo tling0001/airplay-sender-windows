@@ -17,6 +17,11 @@ jobs:
       fail-fast: false
       matrix:
         arch: [x64, ARM64]
+        include:
+          - arch: x64
+            rid: win-x64
+          - arch: ARM64
+            rid: win-arm64
     steps:
       - name: Checkout AirPlay Windows
         uses: actions/checkout@v4
@@ -43,20 +48,20 @@ jobs:
 
       - name: Restore
         working-directory: upstream
-        run: dotnet restore WinPlay.slnx -p:Platform=${{ matrix.arch }}
+        run: dotnet restore src/WinPlay.App/WinPlay.App.csproj -p:Platform=${{ matrix.arch }} -p:RuntimeIdentifier=${{ matrix.rid }}
 
       - name: Build
         working-directory: upstream
-        run: dotnet build WinPlay.slnx --configuration Release --no-restore -p:Platform=${{ matrix.arch }}
+        run: dotnet build src/WinPlay.App/WinPlay.App.csproj --configuration Release --no-restore -p:Platform=${{ matrix.arch }} -p:RuntimeIdentifier=${{ matrix.rid }}
 
       - name: Test protocol core
         if: matrix.arch == 'x64'
         working-directory: upstream
-        run: dotnet test tests/WinPlay.Core.Tests/WinPlay.Core.Tests.csproj --configuration Release -p:Platform=x64
+        run: dotnet test tests/WinPlay.Core.Tests/WinPlay.Core.Tests.csproj --configuration Release
 
       - name: Upload app build
         uses: actions/upload-artifact@v4
         with:
           name: airplay-windows-${{ matrix.arch }}
-          path: upstream/src/WinPlay.App/bin/Release/net8.0-windows10.0.22621.0/${{ matrix.arch }}/
+          path: upstream/src/WinPlay.App/bin/Release/**
           if-no-files-found: error
