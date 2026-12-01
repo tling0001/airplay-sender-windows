@@ -10,6 +10,7 @@ Copy-Item (Join-Path $root "overrides/src/WinPlay.App/App.xaml.cs") (Join-Path $
 Copy-Item (Join-Path $root "overrides/src/WinPlay.App/MainWindow.xaml") (Join-Path $upstream "src/WinPlay.App/MainWindow.xaml") -Force
 Copy-Item (Join-Path $root "overrides/src/WinPlay.App/MainWindow.xaml.cs") (Join-Path $upstream "src/WinPlay.App/MainWindow.xaml.cs") -Force
 Copy-Item (Join-Path $root "overrides/src/WinPlay.App/ViewModels/MainViewModel.cs") (Join-Path $upstream "src/WinPlay.App/ViewModels/MainViewModel.cs") -Force
+Copy-Item (Join-Path $root "overrides/src/WinPlay.App/ViewModels/PickerRowViewModel.cs") (Join-Path $upstream "src/WinPlay.App/ViewModels/PickerRowViewModel.cs") -Force
 Copy-Item (Join-Path $root "overrides/src/WinPlay.App/MainWindow.xaml.cs") (Join-Path $upstream "src/WinPlay.App/MainWindow.xaml.cs") -Force
 New-Item -ItemType Directory -Force (Join-Path $upstream "src/WinPlay.App/Services") | Out-Null
 Copy-Item (Join-Path $root "overrides/src/WinPlay.App/Services/StreamController.cs") (Join-Path $upstream "src/WinPlay.App/Services/StreamController.cs") -Force
