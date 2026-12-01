@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using Microsoft.UI.Xaml;
+using Microsoft.UI;
+using Microsoft.UI.Windowing;
 using WinRT.Interop;
 using System.Runtime.InteropServices;
 using Microsoft.UI.Xaml.Controls;
@@ -17,7 +19,7 @@ public sealed partial class MainWindow : Window
         ViewModel.RequestPin = ShowPinDialogAsync;
         var hwnd = WindowNative.GetWindowHandle(this);
         var dpi = GetDpiForWindow(hwnd) / 96.0;
-        Microsoft.UI.Windowing.AppWindow.GetFromWindowId(Microsoft.UI.Win32Interop.GetWindowIdFromWindow(hwnd)).Resize(new Windows.Graphics.SizeInt32((int)(920*dpi), (int)(760*dpi)));
+        AppWindow.GetFromWindowId(Win32Interop.GetWindowIdFromWindow(hwnd)).Resize(new Windows.Graphics.SizeInt32((int)(920*dpi), (int)(760*dpi)));
     }
 
     private async Task<string?> ShowPinDialogAsync(string deviceName)
