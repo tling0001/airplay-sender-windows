@@ -44,6 +44,8 @@ jobs:
           Copy-Item overrides/src/WinPlay.App/MainWindow.xaml upstream/src/WinPlay.App/MainWindow.xaml -Force
           Copy-Item overrides/src/WinPlay.App/MainWindow.xaml.cs upstream/src/WinPlay.App/MainWindow.xaml.cs -Force
           Copy-Item overrides/src/WinPlay.App/ViewModels/MainViewModel.cs upstream/src/WinPlay.App/ViewModels/MainViewModel.cs -Force
+          New-Item -ItemType Directory -Force upstream/src/WinPlay.App/Services | Out-Null
+          Copy-Item overrides/src/WinPlay.App/Services/StreamController.cs upstream/src/WinPlay.App/Services/StreamController.cs -Force
 
       - name: Setup .NET 8
         uses: actions/setup-dotnet@v4
