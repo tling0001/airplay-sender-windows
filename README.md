@@ -24,7 +24,7 @@ cd airplay-sender-windows
 
 - AirPlay receiver discovery on the local network
 - AirPlay audio streaming and per-device volume controls
-- Apple TV screen mirroring where supported by the receiver and host capture stack
+- Screen mirroring to Apple TV, compatible Mac AirPlay Receivers, and third-party TVs that advertise AirPlay screen support; HomePods and audio-only speakers remain excluded
 - PIN pairing and DPAPI-protected pairing credentials
 - Native WinUI 3 main window and system-tray access
 
