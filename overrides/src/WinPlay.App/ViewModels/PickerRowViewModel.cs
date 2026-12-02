@@ -34,9 +34,8 @@ public sealed class PickerRowViewModel : INotifyPropertyChanged
     public string DisplayName => Entry.DisplayName;
     public bool IsAudioCapable => Entry.IsAudioCapable;
 
-    /// <summary>Mirroring is offered for receivers advertising AirPlay screen support, excluding HomePods.</summary>
-    public bool CanMirror => Entry.IsMirroringCapable
-        && Entry.Leader.Subtype == AirPlayDeviceSubtype.AppleTv;
+    /// <summary>Mirroring is offered for any receiver advertising AirPlay screen support; audio-only receivers remain speakers.</summary>
+    public bool CanMirror => Entry.IsMirroringCapable;
 
     /// <summary>Audio-only device (speaker / HomePod / stereo pair) — the whole row toggles audio.</summary>
     public bool IsAudioOnly => !CanMirror;
